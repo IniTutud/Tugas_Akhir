@@ -1,3 +1,6 @@
+
+<script src="https://unpkg.com/@headlessui/vue@latest"></script>
+<script src="//unpkg.com/alpinejs" defer></script>
 @extends('admin.layout')
 
 @section('page_title', 'Logs')
@@ -12,25 +15,132 @@
             class="bg-white border border-slate-100 rounded-2xl px-4 py-3 outline-none text-sm soft-shadow"
         >
 
-        <select name="status" class="bg-white border border-slate-100 rounded-2xl px-4 py-3 outline-none text-sm soft-shadow">
-            <option value="">All Status</option>
-            <option value="Hadir" @selected(request('status') == 'Hadir')>Hadir</option>
-            <option value="Ditolak - Wajah Tidak Cocok" @selected(request('status') == 'Ditolak - Wajah Tidak Cocok')>Ditolak</option>
-        </select>
+        <div x-data="{ open:false, selected:'{{ request('status') ?? '' }}' }" class="relative w-56">
 
-        <select name="class_level" class="bg-white border border-slate-100 rounded-2xl px-4 py-3 outline-none text-sm soft-shadow">
-            <option value="">All Class</option>
-            @foreach(['10', '11', '12'] as $level)
-                <option value="{{ $level }}" @selected(request('class_level') == $level)>{{ $level }}</option>
-            @endforeach
-        </select>
+    <input type="hidden" name="status" :value="selected">
 
-        <select name="major" class="bg-white border border-slate-100 rounded-2xl px-4 py-3 outline-none text-sm soft-shadow">
-            <option value="">All Major</option>
-            @foreach(['RPL', 'MP', 'ML', 'PSPT', 'TKJ', 'DKV', 'AKL', 'PH', 'BD'] as $major)
-                <option value="{{ $major }}" @selected(request('major') == $major)>{{ $major }}</option>
-            @endforeach
-        </select>
+    <button type="button" @click="open=!open"
+        class="w-full px-4 py-3 rounded-2xl text-sm text-left
+               bg-white/20 backdrop-blur-md
+               border border-white/30 shadow-md
+               hover:shadow-lg transition">
+
+        <span x-text="selected || 'All Status'"></span>
+        <span class="float-right opacity-60">⌄</span>
+    </button>
+
+    <div x-show="open" @click.outside="open=false"
+        x-transition
+        class="absolute mt-2 w-full z-50 rounded-2xl overflow-hidden
+               bg-white/20 backdrop-blur-xl
+               border border-white/30 shadow-lg">
+
+        <div @click="selected=''; open=false"
+            class="px-4 py-2 cursor-pointer hover:bg-white/30">
+            All Status
+        </div>
+
+        <div @click="selected='Hadir'; open=false"
+            class="px-4 py-2 cursor-pointer hover:bg-white/30"
+            :class="selected==='Hadir' ? 'bg-white/40 font-semibold' : ''">
+            Hadir
+        </div>
+
+        <div @click="selected='Ditolak - Wajah Tidak Cocok'; open=false"
+            class="px-4 py-2 cursor-pointer hover:bg-white/30"
+            :class="selected==='Ditolak - Wajah Tidak Cocok' ? 'bg-white/40 font-semibold' : ''">
+            Ditolak
+        </div>
+
+    </div>
+</div>
+
+       <div x-data="{ open:false, selected:'{{ request('class_level') ?? '' }}' }" class="relative w-56">
+
+    <input type="hidden" name="class_level" :value="selected">
+
+    <button type="button" @click="open=!open"
+        class="w-full px-4 py-3 rounded-2xl text-sm text-left
+               bg-white/20 backdrop-blur-md
+               border border-white/30 shadow-md
+               hover:shadow-lg transition">
+
+        <span x-text="selected || 'All Class'"></span>
+        <span class="float-right opacity-60">⌄</span>
+    </button>
+
+    <div x-show="open" @click.outside="open=false"
+        x-transition
+        class="absolute mt-2 w-full z-50 rounded-2xl overflow-hidden
+               bg-white/20 backdrop-blur-xl
+               border border-white/30 shadow-lg">
+
+        <div @click="selected=''; open=false"
+            class="px-4 py-2 cursor-pointer hover:bg-white/30">
+            All Class
+        </div>
+
+        @foreach(['10','11','12'] as $level)
+        <div @click="selected='{{ $level }}'; open=false"
+            class="px-4 py-2 cursor-pointer hover:bg-white/30"
+            :class="selected==='{{ $level }}' ? 'bg-white/40 font-semibold' : ''">
+            {{ $level }}
+        </div>
+        @endforeach
+
+    </div>
+</div>
+
+      <div x-data="{ open: false, selected: '{{ request('major') ?? '' }}' }" class="relative w-56">
+
+    <!-- Hidden input (Laravel tetap jalan) -->
+    <input type="hidden" name="major" :value="selected">
+
+    <!-- Button -->
+   <button type="button" @click="open = !open"
+        class="w-full px-4 py-2 rounded-xl text-left 
+               bg-white/20 backdrop-blur-md 
+               border border-white/30 
+               shadow-md hover:shadow-lg 
+               transition duration-200
+               text-gray-800">
+
+        <span x-text="selected || 'All Major'"></span>
+        <span class="float-right opacity-60">⌄</span>
+    </button>
+
+    <!-- Dropdown -->
+    <div x-show="open"
+        @click.outside="open = false"
+        x-transition:enter="transition ease-out duration-150"
+        x-transition:enter-start="opacity-0 scale-95"
+        x-transition:enter-end="opacity-100 scale-100"
+        x-transition:leave="transition ease-in duration-100"
+        x-transition:leave-start="opacity-100 scale-100"
+        x-transition:leave-end="opacity-0 scale-95"
+        class="absolute mt-2 w-full z-50 rounded-xl overflow-hidden
+               bg-white/20 backdrop-blur-xl
+               border border-white/30 shadow-lg">
+
+        <!-- All -->
+        <div @click="selected=''; open=false"
+            class="px-4 py-2 cursor-pointer 
+                   hover:bg-white/30 transition">
+            All Major
+        </div>
+
+        <!-- Loop -->
+        @foreach(['RPL', 'MP', 'ML', 'PSPT', 'TKJ', 'DKV', 'AKL', 'PH', 'BD'] as $major)
+        <div @click="selected='{{ $major }}'; open=false"
+            class="px-4 py-2 cursor-pointer transition
+                   hover:bg-white/30"
+            :class="selected === '{{ $major }}' ? 'bg-white/40 font-semibold' : ''">
+            {{ $major }}
+        </div>
+        @endforeach
+
+    </div>
+</div>
 
         <button class="bg-[#6D5BD0] text-white rounded-2xl px-5 py-3 font-semibold text-sm soft-shadow">
             Apply

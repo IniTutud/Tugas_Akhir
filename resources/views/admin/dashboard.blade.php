@@ -106,17 +106,17 @@
 
             <div class="rounded-2xl bg-[#F5CF59] px-6 py-5 text-white soft-shadow hover-lift">
                 <div class="flex items-center justify-between mb-3">
-                    <span class="text-white/80 text-lg">
+                    <span class="text-black/80 text-lg">
                         <i class="fa-solid fa-clipboard-list"></i>
                     </span>
-                    <span class="text-xs text-white/80">Logs</span>
+                    <span class="text-xs text-black/80">Logs</span>
                 </div>
 
-                <h3 class="text-3xl font-black">
+                <h3 class="text-3xl font-black text-black">
                     {{ $totalLogs }}
                 </h3>
 
-                <p class="text-xs text-white/80 mt-1">
+                <p class="text-xs text-black/80 mt-1">
                     Total Attendance Logs
                 </p>
             </div>

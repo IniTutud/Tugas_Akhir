@@ -397,14 +397,6 @@
                     </span>
                     <span>Logs</span>
                 </a>
-
-                <a href="{{ route('attendance.index') }}"
-                    class="nav-item flex items-center gap-3 px-3 py-3 rounded-xl text-sm text-slate-500 hover:bg-slate-50">
-                    <span class="nav-icon fa-icon">
-                        <i class="fa-solid fa-camera-retro"></i>
-                    </span>
-                    <span>Attendance</span>
-                </a>
             </nav>
 
             <div class="sidebar-card mt-12 bg-[#F5F2FF] rounded-3xl px-4 py-5 text-center soft-shadow">
